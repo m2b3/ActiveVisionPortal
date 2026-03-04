@@ -194,15 +194,15 @@ def main(args):
         args.work_dir = args.reload_path
         args.cuda = device_id
     else:
-        args.work_dir = os.path.join('/02-Results/01-ScanPath/logs/gazeformer/',
+        args.work_dir = os.path.join('results', 'clipgaze', 'logs',
                                      datetime.today().strftime('%m-%d-') + args.work_dir)
+    os.makedirs(args.work_dir, exist_ok=True)
     writer = SummaryWriter(log_dir=args.work_dir)
     logfile = join(args.work_dir, 'output.txt')
     scorefile = join(args.work_dir, 'score.txt')
 
     model_dir = join(args.work_dir, "checkpoints")
-    if not os.path.exists(model_dir):
-        os.mkdir(model_dir)
+    os.makedirs(model_dir, exist_ok=True)
 
     print(str(vars(args)) + '\n\n')
     with open(join(model_dir, 'config.json'), "w") as outfile:
