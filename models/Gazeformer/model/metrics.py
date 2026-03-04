@@ -1,8 +1,8 @@
 import numpy as np
 import gzip
 from os.path import join
-from .multimatch import docomparison
-from .saliency_metrics import cc, nss
+from common.multimatch import docomparison
+from common.saliency_metrics import cc, nss
 import matplotlib.pyplot as plt
 import cv2
 from tqdm import tqdm

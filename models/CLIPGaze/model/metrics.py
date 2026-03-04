@@ -1,7 +1,7 @@
 import numpy as np
 import gzip
 from os.path import join
-from .multimatch import docomparison
+from common.multimatch import docomparison
 import torch
 import cv2
 from tqdm import tqdm

@@ -1,5 +1,5 @@
 import numpy as np
-from .multimatch import docomparison
+from common.multimatch import docomparison
 from . import utils
 import torch
 import cv2
