@@ -95,8 +95,6 @@ def CC_terms(input, salmap, good_duration_masks, poor_duration_masks):
         loss = paired_masks.sum().float() * 0
     return loss
 
-    return loss
-
 def CC_MatchLoss(gt_CC, pre_CC):
     loss = (torch.abs(gt_CC - pre_CC)).mean()
     return loss
