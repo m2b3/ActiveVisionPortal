@@ -10,6 +10,7 @@ import scipy.stats
 
 import time
 import os
+import shutil
 import argparse
 from os.path import join
 from tqdm import tqdm
@@ -377,5 +378,7 @@ def main(args=None):
 
             # check  whether to save the final supervised training file
             if args.supervised_save and epoch == args.start_rl_epoch - 1:
-                cmd = 'cp -r ' + log_dir + ' ' + log_dir + '_supervised_save'
-                os.system(cmd)
+                supervised_save_dir = log_dir + '_supervised_save'
+                if os.path.exists(supervised_save_dir):
+                    shutil.rmtree(supervised_save_dir)
+                shutil.copytree(log_dir, supervised_save_dir)
