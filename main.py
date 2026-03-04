@@ -15,8 +15,11 @@ from model_registry import MODEL_REGISTRY
 # help
 # python main.py --model irl --help_model
 
-# list
+# list models
 # python main.py --list_models
+
+# list datasets
+# python main.py --list_datasets
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Benchmark Framework Entry")
@@ -27,9 +30,18 @@ def parse_args():
     parser.add_argument('--dataset', type=str, default="datasets/COCO-Search18", help='Dataset Directory')
     parser.add_argument('--help_model', action='store_true', help='Show model-specific help message')
     parser.add_argument('--list_models', action='store_true', help='List all available models')
+    parser.add_argument('--list_datasets', action='store_true', help='List all available datasets')
 
     args, unknown_args = parser.parse_known_args()
     return args, unknown_args
+
+
+DATASET_REGISTRY = {
+    'COCO-Search18': {
+        'description': 'COCO-Search18 visual search dataset with 18 target-object categories',
+        'path': 'datasets/COCO-Search18',
+    },
+}
 
 
 def main():
@@ -41,6 +53,14 @@ def main():
         print("Available models:")
         for model_name in MODEL_REGISTRY:
             print(f"  - {model_name}")
+        return
+
+    if args.list_datasets:
+        print("Available datasets:")
+        print(f"  {'Name':<20} {'Description':<60} {'Path'}")
+        print(f"  {'─' * 20} {'─' * 60} {'─' * 30}")
+        for name, info in DATASET_REGISTRY.items():
+            print(f"  {name:<20} {info['description']:<60} {info['path']}")
         return
 
     if not args.model:
@@ -62,7 +82,7 @@ def main():
     elif args.help_model:
         entry_module.help()
     else:
-        print("[Error] Please specify one of --train, --eval, --help_model or --list_models")
+        print("[Error] Please specify one of --train, --eval, --help_model, --list_models, or --list_datasets")
 
 
 if __name__ == '__main__':
