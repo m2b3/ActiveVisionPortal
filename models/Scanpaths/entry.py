@@ -7,6 +7,7 @@ PROJECT_ROOT = os.path.dirname(os.path.abspath(sys.argv[0]))
 sys.path.append(ROOT)
 
 from models.Scanpaths.model import train as train_module, test as test_module
+from models.Scanpaths.model.opts import str2bool
 from models.Scanpaths.model.utils.config import CfgNode
 
 def get_args_parser_train():
@@ -34,14 +35,14 @@ def get_args_parser_train():
     parser.add_argument('--gpu_ids', type=int, nargs='+', default=[0], help='List of GPU ids')
     parser.add_argument("--log_root", type=str, default="./assets/", help="Log root")
     parser.add_argument("--resume_dir", type=str, default="", help="Resume from a specific directory")
-    parser.add_argument("--center_bias", type=bool, default=True, help="Adding center bias or not")
+    parser.add_argument("--center_bias", type=str2bool, default=True, help="Adding center bias or not")
     parser.add_argument("--lambda_1", type=float, default=1, help="Hyper-parameter for duration loss term")
     parser.add_argument("--eval_repeat_num", type=int, default=10, help="Repeat number for evaluation")
     parser.add_argument("--min_length", type=int, default=1, help="Minimum length of the generated scanpath")
     parser.add_argument("--max_length", type=int, default=16, help="Maximum length of the generated scanpath")
-    parser.add_argument("--ablate_attention_info", type=bool, default=False,
+    parser.add_argument("--ablate_attention_info", type=str2bool, default=False,
                         help="Ablate the attention information or not")
-    parser.add_argument("--supervised_save", type=bool, default=True,
+    parser.add_argument("--supervised_save", type=str2bool, default=True,
                         help="Copy the files before start the policy gradient update")
 
     # config
@@ -76,7 +77,7 @@ def get_args_parser_eval():
     parser.add_argument("--eval_repeat_num", type=int, default=10, help="Repeat number for evaluation")
     parser.add_argument("--min_length", type=int, default=1, help="Minimum length of the generated scanpath")
     parser.add_argument("--max_length", type=int, default=16, help="Maximum length of the generated scanpath")
-    parser.add_argument("--ablate_attention_info", type=bool, default=False,
+    parser.add_argument("--ablate_attention_info", type=str2bool, default=False,
                         help="Ablate the attention information or not")
     return parser
 

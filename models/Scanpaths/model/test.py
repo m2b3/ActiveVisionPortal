@@ -17,7 +17,9 @@ import datetime
 import json
 import sys
 
+
 # from dataset.dataset import AiR, AiR_evaluation
+from .opts import str2bool
 from .dataset.dataset import COCO_Search18, COCO_Search18_evaluation, COCO_Search18_rl
 from .models.baseline_attention_multihead import baseline
 from .utils.evaluation import human_evaluation, evaluation
@@ -50,7 +52,7 @@ def get_args():
     parser.add_argument("--eval_repeat_num", type=int, default=10, help="Repeat number for evaluation")
     parser.add_argument("--min_length", type=int, default=1, help="Minimum length of the generated scanpath")
     parser.add_argument("--max_length", type=int, default=16, help="Maximum length of the generated scanpath")
-    parser.add_argument("--ablate_attention_info", type=bool, default=False,
+    parser.add_argument("--ablate_attention_info", type=str2bool, default=False,
                         help="Ablate the attention information or not")
     return parser.parse_args()
 

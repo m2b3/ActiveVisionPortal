@@ -2,6 +2,16 @@ from __future__ import print_function
 import argparse
 from .utils.config import CfgNode
 
+
+def str2bool(v):
+    if isinstance(v, bool):
+        return v
+    if v.lower() in ('yes', 'true', '1'):
+        return True
+    elif v.lower() in ('no', 'false', '0'):
+        return False
+    raise argparse.ArgumentTypeError(f'Boolean value expected, got {v}')
+
 def parse_opt(unknown_args=None):
     parser = argparse.ArgumentParser(description="Scanpath prediction for images")
     parser.add_argument("--mode", type=str, default="train", help="Selecting running mode (default: train)")
@@ -28,14 +38,14 @@ def parse_opt(unknown_args=None):
     parser.add_argument('--gpu_ids', type=int, nargs='+', default=[0], help='List of GPU ids')
     parser.add_argument("--log_root", type=str, default="./assets/", help="Log root")
     parser.add_argument("--resume_dir", type=str, default="", help="Resume from a specific directory")
-    parser.add_argument("--center_bias", type=bool, default=True, help="Adding center bias or not")
+    parser.add_argument("--center_bias", type=str2bool, default=True, help="Adding center bias or not")
     parser.add_argument("--lambda_1", type=float, default=1, help="Hyper-parameter for duration loss term")
     parser.add_argument("--eval_repeat_num", type=int, default=10, help="Repeat number for evaluation")
     parser.add_argument("--min_length", type=int, default=1, help="Minimum length of the generated scanpath")
     parser.add_argument("--max_length", type=int, default=16, help="Maximum length of the generated scanpath")
-    parser.add_argument("--ablate_attention_info", type=bool, default=False,
+    parser.add_argument("--ablate_attention_info", type=str2bool, default=False,
                         help="Ablate the attention information or not")
-    parser.add_argument("--supervised_save", type=bool, default=True,
+    parser.add_argument("--supervised_save", type=str2bool, default=True,
                         help="Copy the files before start the policy gradient update")
 
     # config
