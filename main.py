@@ -44,7 +44,7 @@ def main():
         return
 
     if not args.model:
-        print("[Error] --model is required unless using --help_models")
+        print("[Error] --model is required unless using --list_models")
         return
 
     model_name = args.model.lower()
