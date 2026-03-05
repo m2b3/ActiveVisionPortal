@@ -161,9 +161,9 @@ def main(args):
     embedding_dict = np.load(open(join(gazeformer_data_dir, 'embeddings.npy'), mode='rb'), allow_pickle=True).item()
 
     collate_fn = COCOSearch18Collator(embedding_dict, args.max_len, args.im_h, args.im_w, args.patch_size)
-    train_dataloader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, num_workers=6,
+    train_dataloader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers,
                                   collate_fn=collate_fn)
-    valid_dataloader = DataLoader(valid_dataset, batch_size=args.batch_size, shuffle=False, num_workers=6,
+    valid_dataloader = DataLoader(valid_dataset, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers,
                                   collate_fn=collate_fn)
 
     transformer = Transformer(num_encoder_layers=args.num_encoder, nhead=args.nhead, d_model=args.hidden_dim,

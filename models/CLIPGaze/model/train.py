@@ -240,7 +240,7 @@ def main(args):
     embedding_dict = np.load(open(args.embedding_dir, mode='rb'), allow_pickle=True).item()
     collate_fn = COCOSearch18Collator(embedding_dict,args.max_len, args.im_h, args.im_w, args.project_num)
 
-    train_dataloader = DataLoader(train_dataset, batch_size = args.batch_size, shuffle=True, num_workers=6, collate_fn = collate_fn)
+    train_dataloader = DataLoader(train_dataset, batch_size = args.batch_size, shuffle=True, num_workers=args.num_workers, collate_fn = collate_fn)
 
     transformer = Transformer(nhead = args.nhead, d_model = args.hidden_dim,
     num_decoder_layers=args.num_decoder, decoder_dropout = args.decoder_dropout, dim_feedforward = args.hidden_dim,
