@@ -90,9 +90,9 @@ def train(epoch, args, model, SlowOpt, MidOpt, FastOpt, loss_fn_token, loss_fn_y
 def evaluate(args, model, device = 'cuda:0', im_h=20, im_w=32, project_num=16):
     model.eval()
 
-    fixation_path = "datasets/COCO-Search18/coco_search18_fixations_TP_test.json"
+    fixation_path = os.path.join(args.dataset_dir, "coco_search18_fixations_TP_test.json")
     if args.condition == 'absent':
-        fixation_path = "datasets/COCO-Search18/coco_search18_fixations_TA_test.json"
+        fixation_path = os.path.join(args.dataset_dir, "coco_search18_fixations_TA_test.json")
 
     with open(fixation_path) as json_file:
         human_scanpaths = json.load(json_file)
